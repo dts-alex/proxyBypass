@@ -1,5 +1,4 @@
 function FindProxyForURL(url, host) {
-    // Define your proxied domains here
     var proxiedHosts = [
         "whatismyip.com",
         "homedepot.com",
@@ -11,17 +10,16 @@ function FindProxyForURL(url, host) {
         "princetonnj.gov",
         "mygreatrooms.com",
         "gaaclassiccars.com",
-        "thdstatic.com"
+        "thdstatic.com",
+        "aspirafocus.com"
     ];
 
     for (var i = 0; i < proxiedHosts.length; i++) {
-        var domain = proxiedHosts[i];
-        // Checks if host is exactly the domain OR ends with .domain
-        if (localHostOrDomainIs(host, domain)) {
+        // dnsDomainIs matches the domain and all sub-levels
+        if (dnsDomainIs(host, proxiedHosts[i])) {
             return "PROXY proxy02.datacorps.com:3128";
         }
     }
 
-    // Default: Go direct
     return "DIRECT";
 }
