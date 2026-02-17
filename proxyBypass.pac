@@ -1,40 +1,27 @@
 function FindProxyForURL(url, host) {
+    // Define your proxied domains here
+    var proxiedHosts = [
+        "whatismyip.com",
+        "homedepot.com",
+        "lowes.com",
+        "reddit.com",
+        "spiceworks.com",
+        "ridgewoodnj.net",
+        "tranesupply.com",
+        "princetonnj.gov",
+        "mygreatrooms.com",
+        "gaaclassiccars.com",
+        "thdstatic.com"
+    ];
 
-	if (shExpMatch(host, 'whatismyip.com') || shExpMatch(host, '*.whatismyip.com'))
-		return "PROXY proxy02.datacorps.com:3128";
-	
-	if (shExpMatch(host, 'homedepot.com') || shExpMatch(host, '*.homedepot.com'))
-		return "PROXY proxy02.datacorps.com:3128";
-	
-	if (shExpMatch(host, 'lowes.com') || shExpMatch(host, '*.lowes.com'))
-		return "PROXY proxy02.datacorps.com:3128";
-	
-	if (shExpMatch(host, 'reddit.com') || shExpMatch(host, '*.reddit.com'))
-		return "PROXY proxy02.datacorps.com:3128";
-	
-	if (shExpMatch(host, 'spiceworks.com') || shExpMatch(host, '*.spiceworks.com'))
-		return "PROXY proxy02.datacorps.com:3128";
+    for (var i = 0; i < proxiedHosts.length; i++) {
+        var domain = proxiedHosts[i];
+        // Checks if host is exactly the domain OR ends with .domain
+        if (localHostOrDomainIs(host, domain)) {
+            return "PROXY proxy02.datacorps.com:3128";
+        }
+    }
 
-	if (shExpMatch(host, 'ridgewoodnj.net') || shExpMatch(host, '*.ridgewoodnj.net'))
-		return "PROXY proxy02.datacorps.com:3128";
-	
-	if (shExpMatch(host, 'tranesupply.com') || shExpMatch(host, '*.tranesupply.com'))
-		return "PROXY proxy02.datacorps.com:3128";
-	
-	if (shExpMatch(host, 'princetonnj.gov') || shExpMatch(host, '*.princetonnj.gov'))
-		return "PROXY proxy02.datacorps.com:3128";
-
-	if (shExpMatch(host, 'mygreatrooms.com') || shExpMatch(host, '*.mygreatrooms.com'))
-		return "PROXY proxy02.datacorps.com:3128";
-
-	if (shExpMatch(host, 'gaaclassiccars.com') || shExpMatch(host, '*.gaaclassiccars.com'))
-		return "PROXY proxy02.datacorps.com:3128";
-
-	if (shExpMatch(host, 'thdstatic.com') || shExpMatch(host, '*.thdstatic.com'))
-		return "PROXY proxy02.datacorps.com:3128";
-
-    // by default use no proxy
+    // Default: Go direct
     return "DIRECT";
 }
-
-
