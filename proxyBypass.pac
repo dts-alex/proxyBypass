@@ -11,7 +11,8 @@ function FindProxyForURL(url, host) {
         "mygreatrooms.com",
         "gaaclassiccars.com",
         "thdstatic.com",
-        "aspirafocus.com"
+        "aspirafocus.com",
+        "southtampachamber.org"
     ];
 
     for (var i = 0; i < proxiedHosts.length; i++) {
