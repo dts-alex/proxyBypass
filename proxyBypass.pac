@@ -13,7 +13,8 @@ function FindProxyForURL(url, host) {
         "thdstatic.com",
         "aspirafocus.com",
         "southtampachamber.org",
-        "homerelocationguides.com"
+        "homerelocationguides.com",
+        "homeimprovementguides.com" 
     ];
 
     for (var i = 0; i < proxiedHosts.length; i++) {
