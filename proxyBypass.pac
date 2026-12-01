@@ -12,7 +12,8 @@ function FindProxyForURL(url, host) {
         "gaaclassiccars.com",
         "thdstatic.com",
         "aspirafocus.com",
-        "southtampachamber.org"
+        "southtampachamber.org",
+        "homerelocationguides.com"
     ];
 
     for (var i = 0; i < proxiedHosts.length; i++) {
