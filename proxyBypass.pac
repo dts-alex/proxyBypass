@@ -14,7 +14,9 @@ function FindProxyForURL(url, host) {
         "aspirafocus.com",
         "southtampachamber.org",
         "homerelocationguides.com",
-        "homeimprovementguides.com" 
+        "homeimprovementguides.com",
+        "streamlinesolutionsusa.com",
+        "soiledlinenbags.com"
     ];
 
     for (var i = 0; i < proxiedHosts.length; i++) {
